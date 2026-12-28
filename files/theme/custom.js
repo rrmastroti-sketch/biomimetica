@@ -1,8 +1,20 @@
-/* Menu do celular - biomimetica.com.br
+/* Menu do celular e links de e-mail - biomimetica.com.br
    Local no repositório: files/theme/custom.js
    Substitui o script do tema Weebly que não veio na migração. */
 (function () {
-  function init() {
+  var EMAIL = 'rrmastroti@gmail.com';
+
+  // Os e-mails vieram do site antigo embaralhados; aqui voltam a funcionar
+  function fixEmails() {
+    var links = document.querySelectorAll('a[href*="email-protection"]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].href = 'mailto:' + EMAIL;
+      links[i].removeAttribute('target');
+      if (links[i].classList.contains('__cf_email__')) links[i].textContent = EMAIL;
+    }
+  }
+
+  function initMenu() {
     var body = document.body;
     var button = document.querySelector('#header-wrap .nav-trigger');
     var panel = document.querySelector('.mobile-wrap');
@@ -57,6 +69,11 @@
     window.addEventListener('pageshow', function (e) {
       if (e.persisted) setOpen(false);
     });
+  }
+
+  function init() {
+    fixEmails();
+    initMenu();
   }
 
   if (document.readyState === 'loading') {
